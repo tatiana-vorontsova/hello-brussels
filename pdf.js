@@ -385,7 +385,7 @@ const high=(t,s,w,b,lh=1.4)=>lines(t,s,w,b).length*s*lh;
 const rule=()=>{doc.setDrawColor(LINE);doc.setLineWidth(.75);doc.line(M,y,W-M,y)};
 const dot=(l,x,cy)=>{doc.setLineWidth(1.4);if(l==="Stop"||l==="High-risk"){doc.setFillColor(INK);doc.rect(x,cy-4,8,8,"F")}else if(l==="Applies"){doc.setFillColor(BLUE);doc.circle(x+4,cy,4,"F")}else{doc.setDrawColor(l==="Probably not"?"#8a8a8a":BLUE);doc.circle(x+4,cy,3.4,"S")}};
 /* page 1 */
-if(d.bird)doc.addImage(d.bird,"PNG",W-M-104,y-6,104,85.3);
+if(d.bird)doc.addImage(d.bird,"PNG",W-M-104,y-6,104,86.7);
 text("Hello, Brussels.",12,{b:1,after:16});
 text("Your EU rules checklist",28,{lh:1.15,w:d.bird?350:CW,after:8});
 text(d.sub,12.5,{c:GREY,w:d.bird?350:CW,after:20});
