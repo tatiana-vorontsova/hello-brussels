@@ -8,6 +8,7 @@ You built something. Find out which EU rules apply to it: 10 questions, 2 minute
 - The result comes from fixed rules, not from AI. Each one links to the law.
 - The PDF checklist is made in the browser.
 - You can start from a public GitHub repo: your browser reads a few files (package.json, requirements.txt, .env.example and the like) straight from GitHub and ticks the answers it can. You check each one. From .env files only the names are read, never the values. Files you drop in stay in your browser.
+- You can also start from a website: our scanner opens its home page once, without running its scripts, and nothing is saved.
 
 Open: https://tatiana-vorontsova.github.io/hello-brussels/
 
@@ -16,7 +17,7 @@ Open: https://tatiana-vorontsova.github.io/hello-brussels/
 - `index.html`: the test, its questions and rules
 - `pdf.js`: the PDF checklist, with jsPDF and the font inside
 - `scan.js`: reads a repo, dropped files or a website and suggests answers
-- `worker/`: the website scanner, a Cloudflare Worker. Not deployed yet: until `SITE_SCANNER` in `scan.js` holds its address, the page offers GitHub links and files only.
+- `worker/`: the website scanner, a Cloudflare Worker at hello-brussels-scan.tanyavares.workers.dev. It opens the home page once and sends back its HTML and cookie names. The code there is pasted by hand from `worker/site-scan.js`: update both together.
 
 ## Third-party parts
 

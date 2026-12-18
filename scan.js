@@ -4,7 +4,7 @@
    dep = package names (* at the end = any name with that start), env = variable names,
    code = text in pages and layouts, file = file paths. */
 (()=>{
-const SITE_SCANNER=""; /* address of the website scanner (worker/site-scan.js); empty until it is deployed */
+const SITE_SCANNER="https://hello-brussels-scan.tanyavares.workers.dev/"; /* address of the website scanner (worker/site-scan.js); empty until it is deployed */
 
 const SIG=[
 {id:"ai-api",a:["2a"],t:"Calls someone else's AI model",
