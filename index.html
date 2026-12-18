@@ -35,8 +35,17 @@ svg.bird{display:block;overflow:visible}
 .hb{animation:hb .36s steps(1) infinite}.hb:nth-child(2){animation-delay:-.12s}.hb:nth-child(3){animation-delay:-.24s}@keyframes hb{0%{opacity:1}33.3%{opacity:0}}
 .bird.big .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}@keyframes blink{0%,93%,100%{transform:none}95%{transform:scaleY(.12)}}
 /* start */
-.start{align-items:center;text-align:center}.start .in{padding-top:13vh;display:flex;flex-direction:column;align-items:center}
-.start h1{margin-top:44px;font-size:38px}.start .lead{margin-top:10px;font-size:20px;line-height:1.38;max-width:310px}.start .what{margin-top:10px;font-size:16px}.start .b{margin-top:28px}.start .n{margin-top:16px;font-size:15px}
+.start .in{flex:1;display:flex;flex-direction:column;justify-content:center;padding:4vh 0 0}
+.start .art svg{width:min(200px,46vw);height:auto;margin-left:-8px}
+.start h1{margin-top:clamp(20px,4vh,40px);font-size:clamp(40px,11.4vw,56px);line-height:1;letter-spacing:-.04em}
+.start .lead{margin-top:clamp(14px,2.4vh,22px);font-size:clamp(21px,5.6vw,26px);line-height:1.25;letter-spacing:-.015em;max-width:520px}
+.start .what{margin-top:12px;font-size:17px;line-height:1.4}
+.start .go{margin-top:clamp(24px,4.4vh,40px);display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.start .b{min-height:56px;padding:0 34px;border-radius:28px;font-size:18px}
+.start .ln{font-size:16px;color:var(--ink)}
+.start .n{margin-top:clamp(16px,3vh,28px);font-size:15px;line-height:1.5}.start .n b{font-weight:500}
+.start .laws-link{margin-top:6px;font-size:15px}
+@media(max-height:740px){.start .art svg{width:min(150px,40vw)}.start .in{padding-top:2vh}.start h1{font-size:clamp(36px,10vw,46px)}.start .lead{font-size:20px}.start .what{font-size:16px;margin-top:8px}.start .go{margin-top:20px}.start .n{margin-top:14px;font-size:14px}.start .laws-link{margin-top:0}.start .foot{padding:12px 0 12px}.start .n{margin-top:10px}}
 /* question */
 .bar{position:relative;display:flex;align-items:center;gap:12px;padding-top:78px;font-size:15px;color:var(--grey)}
 .track{position:relative;flex:1;height:2px;background:var(--line)}.track i{position:absolute;inset:0 auto 0 0;background:var(--ink);transition:width .5s}
@@ -47,7 +56,7 @@ fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .o{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px;padding:9px 18px;border:1.5px solid var(--line);border-radius:16px;font-size:16px;line-height:1.3;cursor:pointer}
 .o:hover{border-color:#a8a8a8}.o:has(input:checked){border-color:var(--ink)}.o:has(:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
 .o input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--blue);outline:none}
-.sub{padding:22px 0 10px;font-weight:500}
+.sub{padding:22px 0 10px;font-weight:500}.help{display:none}
 details{padding-top:14px;font-size:15px;color:var(--grey)}summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;list-style:none}summary::-webkit-details-marker{display:none}
 .nav{position:sticky;bottom:0;margin-top:auto;padding:14px 0 22px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .nav .e{flex:1;text-align:right;font-size:15px;color:var(--grey)}.b.off{background:#767676}
@@ -70,7 +79,13 @@ details{padding-top:14px;font-size:15px;color:var(--grey)}summary{display:inline
 .found{padding-top:24px}.w .found li{display:flex;flex-direction:row;gap:12px;padding:14px 0;border-top:1px solid var(--line)}.found .k{flex:none;width:11px;height:11px;margin-top:6px;border-radius:6px;border:2px solid #8a8a8a}.found li p+p{margin-top:3px}
 .scan h2{padding-top:28px}.scan .note{padding-top:20px}
 .hint{display:flex;gap:10px;margin:-6px 0 16px;font-size:15px;color:var(--grey)}.hint i{flex:none;width:9px;height:9px;margin-top:6px;border-radius:5px;background:var(--blue)}
-.ln{text-decoration:underline;text-underline-offset:3px}.start .ln{margin-top:10px;font-size:16px}
+.ln{text-decoration:underline;text-underline-offset:3px}
+/* laws */
+.lp h1{padding-top:18px}.lp .lead{margin-top:12px;font-size:19px;line-height:1.45;max-width:640px}
+.lawlist{padding-top:28px}.lawlist li{display:flex;flex-direction:column;gap:6px;padding:22px 0;border-top:1px solid var(--line)}.lawlist h2{font-size:22px}.lawlist p{font-size:16px;max-width:640px}
+.more-h{padding-top:24px;font-size:20px}.hints{padding-top:12px}.hints li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:14px 0;border-top:1px solid var(--line);font-size:16px}.hints b{font-weight:500}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(min-width:900px){main.lp{max-width:880px}.lp h1{font-size:52px;letter-spacing:-.03em}.lp .lead{font-size:22px}}
 /* why */
 .w{padding-top:16px}.w h1{padding-top:18px}.w .lead{margin-top:10px;font-size:18px}.w ul{padding-top:24px}.w li{display:flex;flex-direction:column;gap:6px;padding:18px 0;border-top:1px solid var(--line)}.w li h2{font-size:18px}.w li p{font-size:16px}.w .tag{font-size:14px;color:var(--grey)}
 /* share */
@@ -78,8 +93,28 @@ details{padding-top:14px;font-size:15px;color:var(--grey)}summary{display:inline
 .card div{height:100%;padding:8cqw;display:grid;grid-template-columns:1fr 34cqw;gap:4cqw;align-content:space-between;align-items:center}
 .card strong{display:block;font-weight:500;font-size:7.4cqw;line-height:1.05;letter-spacing:-.035em}.card em{display:block;font-style:normal;color:var(--grey);font-size:3.4cqw;margin-top:2cqw}.card small{font-size:2.5cqw;color:var(--grey)}.card small+small{text-align:right}.card svg{width:100%;height:auto}
 @media(min-width:900px){
-.start{max-width:1120px;text-align:left;align-items:stretch}.start .in{flex:1;padding:0;display:grid;grid-template-columns:1fr 400px;column-gap:80px;align-content:center;justify-items:start}
-.start .in svg{grid-column:2;grid-row:1/7;width:400px;height:auto}.start h1{margin:0;font-size:72px;line-height:1.02;letter-spacing:-.04em}.start .lead{font-size:26px;max-width:460px;margin-top:22px}.start .b{margin-top:38px}
+main.start,main.q{max-width:1200px;padding:0 56px}
+.start .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,440px);column-gap:72px;align-items:center;padding:0}
+.start .art{grid-column:2;grid-row:1}.start .art svg{width:100%;margin:0}
+.start .txt{grid-column:1;grid-row:1}
+.start h1{margin:0;font-size:clamp(56px,min(7.4vw,12vh),104px);line-height:.98}
+.start .lead{font-size:clamp(26px,2.5vw,34px);margin-top:26px}
+.start .what{font-size:20px;margin-top:14px}
+.start .go{flex-direction:row;align-items:center;gap:28px;margin-top:44px}
+.start .b{min-height:64px;padding:0 40px;border-radius:32px;font-size:20px}
+.start .ln{font-size:17px}
+.start .n{margin-top:36px;font-size:16px}
+/* question: two columns, the question on the left, answers on the right */
+.q{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto auto auto auto 1fr auto;column-gap:96px;align-content:start}
+.q .bar{grid-column:1/-1;padding-top:56px}
+.q h1{grid-column:1;grid-row:2;padding:48px 0 0;font-size:clamp(36px,3.3vw,46px);line-height:1.1;letter-spacing:-.025em}
+.q .hint{grid-column:1;grid-row:3;margin:20px 0 0}
+.q .help{display:block;grid-column:1;grid-row:4;margin-top:20px;font-size:17px;line-height:1.5;color:var(--ink);max-width:460px}
+.q details{display:none}
+.q .answers{grid-column:2;grid-row:2/6;align-self:start;margin-top:48px}.q fieldset{gap:10px}
+.q .o{min-height:60px;font-size:17px;padding:12px 22px}
+.q .nav{grid-column:1/-1;grid-row:7;padding:28px 0 36px}
+.q .nav .b{min-height:56px;padding:0 36px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hb:not(:first-child){opacity:0}}
 </style>
@@ -183,10 +218,25 @@ function result(){const set=picked(),hits=R.filter(r=>test(r[6],set)),laws=[];
 const laws=n=>n===1?"1 law applies":n+" laws apply";
 function because(l,set){const ids=new Set;for(const r of l.rules)for(const m of r[6].matchAll(/(!?)([0-9st][a-g])/g)){if(m[1]){if(m[2]==="6a")(a["6"]||[]).forEach(x=>ids.add(x));if(m[2]==="tf")(a["10"]||[]).forEach(x=>ids.add(x))}else if(set.has(m[2]))ids.add(m[2])}
  const all=Object.assign({},...Q.map(q=>q[4]),SIZE);return Object.keys(all).filter(k=>ids.has(k)).map(k=>"“"+all[k]+"”")}
+/* the laws we check, for the "laws" page */
+const LAWS=[
+["AI Act","Regulation (EU) 2024/1689","Rules for AI inside products: what is banned, what is high-risk, and telling people when they deal with AI.","In force since 1 August 2024. Bans apply from 2 February 2025, AI labels from 2 August 2026, high-risk rules from 2 December 2027.","https://eur-lex.europa.eu/eli/reg/2024/1689/oj"],
+["GDPR","Regulation (EU) 2016/679","Personal data: what you may collect, why, for how long, who gets it, and the rights people have over it.","Applies since 25 May 2018.","https://eur-lex.europa.eu/eli/reg/2016/679/oj"],
+["Cookies (ePrivacy)","Directive 2002/58/EC, Article 5(3)","Cookies and anything else you store on people's devices: you need consent first, unless the product can't work without it.","Applies since 2002, this rule since 2011. Each EU country has its own law built on it.",EPR],
+["Accessibility Act","Directive (EU) 2019/882","Online shops and some digital services must work for people with disabilities, for example with a keyboard or a screen reader.","Applies since 28 June 2025.","https://eur-lex.europa.eu/eli/dir/2019/882/oj"],
+["Cyber Resilience Act","Regulation (EU) 2024/2847","Security for software and devices you put on the market: apps, extensions, connected devices.","Reporting rules from 11 September 2026, the rest from 11 December 2027.","https://eur-lex.europa.eu/eli/reg/2024/2847/oj"]];
+const MORE=[
+["Digital Services Act","Regulation (EU) 2022/2065","Posts and files from users","https://eur-lex.europa.eu/eli/reg/2022/2065/oj"],
+["Data Act","Regulation (EU) 2023/2854","Data from connected devices","https://eur-lex.europa.eu/eli/reg/2023/2854/oj"],
+["MiCA","Regulation (EU) 2023/1114","Crypto-assets","https://eur-lex.europa.eu/eli/reg/2023/1114/oj"],
+["DORA","Regulation (EU) 2022/2554","IT safety of financial firms","https://eur-lex.europa.eu/eli/reg/2022/2554/oj"],
+["Medical Device Regulation","Regulation (EU) 2017/745","Software for health and medicine","https://eur-lex.europa.eu/eli/reg/2017/745/oj"],
+["NIS2","Directive (EU) 2022/2555","Energy, transport and other essential services","https://eur-lex.europa.eu/eli/dir/2022/2555/oj"]];
+const out=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}<span class="sr"> (opens in a new tab)</span> ↗</a>`;
 const V={
-start:()=>["start",`<div class="in">${bird(232)}<h1 tabindex="-1">Hello, Brussels.</h1><p class="lead g">You built something. Find out which EU rules apply to it.</p><p class="what g">Website, app, SaaS, online shop or internal tool.</p><button class="b" data-go="q1">Say hello</button><button class="t ln" data-go="scan">Or start from your GitHub repo or website</button><p class="n g">10 questions. 2 minutes. No legalese.<br>Your answers stay in your browser. We don't save them.</p></div>${FOOT}`],
+start:()=>["start",`<div class="in"><div class="art">${bird(440)}</div><div class="txt"><h1 tabindex="-1">Hello, Brussels.</h1><p class="lead">You built something. Find out which EU rules apply to it.</p><p class="what">Website, app, SaaS, online shop or internal tool.</p><div class="go"><button class="b" data-go="q1">Say hello</button><button class="t ln" data-go="scan">Or start from your GitHub repo or website</button></div><p class="n"><b>10 questions. 2 minutes. No legalese.</b><br><span class="g">Your answers stay in your browser. We don't save them.</span></p><p class="laws-link"><button class="t ln" data-go="laws">The laws we check</button></p></div></div>${FOOT}`],
 q:n=>{const q=Q[n-1],v=a[q[0]]||[],ty=q[3]?"checkbox":"radio",opt=(o,t,nm)=>Object.entries(o).map(([k,s])=>`<label class="o"><span>${esc(s)}</span><input type="${t}" name="${nm}" id="o-${k}" value="${k}" ${v.includes(k)?"checked":""}></label>`).join("");
- return["q",`<div class="bar"><div class="track"><i id="fill"></i><div class="walk" id="walk">${bird(64,"small")}</div></div><span>${n}/10</span></div><form id="f" style="display:contents"><h1 tabindex="-1" id="h">${esc(q[1])}</h1>${hint(q[0])}<fieldset aria-labelledby="h">${opt(q[4],ty,"q")}</fieldset>${q[0]==="9"?`<div id="size" ${v.includes("9a")?"":"hidden"}><p class="sub" id="sh">How big are you?</p><fieldset aria-labelledby="sh">${opt(SIZE,"radio","size")}</fieldset></div>`:""}<details><summary>What does this mean?</summary><p>${esc(q[2])}</p></details><div class="nav"><button type="button" class="t" id="back">Back</button><span class="e" id="e" role="status"></span><button class="b" id="next">Next</button></div></form>`]},
+ return["q",`<div class="bar"><div class="track"><i id="fill"></i><div class="walk" id="walk">${bird(64,"small")}</div></div><span>${n}/10</span></div><form id="f" style="display:contents"><h1 tabindex="-1" id="h">${esc(q[1])}</h1>${hint(q[0])}<div class="answers"><fieldset aria-labelledby="h">${opt(q[4],ty,"q")}</fieldset>${q[0]==="9"?`<div id="size" ${v.includes("9a")?"":"hidden"}><p class="sub" id="sh">How big are you?</p><fieldset aria-labelledby="sh">${opt(SIZE,"radio","size")}</fieldset></div>`:""}</div><p class="help">${esc(q[2])}</p><details><summary>What does this mean?</summary><p>${esc(q[2])}</p></details><div class="nav"><button type="button" class="t" id="back">Back</button><span class="e" id="e" role="status"></span><button class="b" id="next">Next</button></div></form>`]},
 result:()=>{if(has("1","1d"))return["r",`<div class="top">${bird(150,"wave")}<h1 tabindex="-1">It's only for you, so relax.</h1><p class="g">Come back before you share it with anyone.</p></div><div class="act"><button class="b" id="again">Start again</button></div>${FOOT}`];
  if(has("1","1c"))return["r",`<div class="top">${bird(150,"wave")}<h1 tabindex="-1">You may not need most of these rules.</h1><p class="g">But if you or your company is based in the EU, the <a href="https://gdpr-info.eu/art-3-gdpr/">GDPR still applies</a>.</p></div><div class="act"><button class="b" id="again">Start again</button></div>${FOOT}`];
  const r=result(),hard=r.mode!=="ok",none=!r.n&&!r.todo.length;
@@ -197,6 +247,7 @@ result:()=>{if(has("1","1d"))return["r",`<div class="top">${bird(150,"wave")}<h1
  return["r"+(hard?" hard":""),`<div class="top">${hard?"":bird(150,"wave")}<h1 tabindex="-1">${h}</h1><p class="g">${p}</p></div><ul class="laws">${r.laws.map(l=>`<li><button data-go="why-${slug(l.name)}"><i class="k ${dot(l.label)}"></i><b>${l.name}</b><span>${l.label}</span><svg width="9" height="16" viewBox="0 0 9 16" fill="none" stroke="#8a8a8a" stroke-width="2" aria-hidden="true"><path d="M1 1l7 7-7 7"/></svg></button></li>`).join("")}</ul>${r.todo.length?`<section class="todo"><h2>${["","One thing","Two things","Three things"][r.todo.length]} to do this week</h2><ol>${r.todo.map((t,i)=>`<li><b>${i+1}</b><div><p>${esc(t[3])}</p><p class="g">${t[5]}: ${esc(t[1])}</p></div></li>`).join("")}</ol></section>`:""}${r.later.length?`<p class="more g">${r.later.length===1?"One more thing":r.later.length+" more things"} to do after that: see the PDF.</p>`:""}${r.ai?`<p class="never g">Never OK in the EU: tricking people into harmful choices, social scoring, collecting faces from the internet to build a database.</p>`:""}<div class="act"><button class="b" id="pdf">Download PDF</button>${hard?`<button class="b l" id="list">Copy the list</button>`:`<button class="b l" data-go="share">Share</button>`}<button class="t" id="again">Start again</button></div><p class="msg" id="m" role="status"></p>${FOOT}`]},
 why:s=>{const r=result(),l=r.laws.find(x=>slug(x.name)===s);if(!l)return V.result();const b=because(l,r.set);
  return["w",`<div><button class="t" id="up">Back to the result</button></div><h1 tabindex="-1">${l.name===OT?"Why my field?":l.name===AI||l.name===GD||l.name===CR?"Why the "+l.name+"?":"Why "+l.name.toLowerCase()+"?"}</h1><p class="lead g">${b.length?"Because you said: "+esc(b.join(", "))+".":""}</p><ul>${l.rules.map(x=>`<li><span class="tag">${x[4]}</span><h2>${esc(x[1])}</h2><p class="g">${esc(x[2])}</p><p>${esc(x[3])}</p><span class="tag">${x[8].map(k=>`<a href="${k[1]}" target="_blank" rel="noopener">${esc(k[0])}</a>`).join(", ")}</span></li>`).join("")}</ul><p class="foot g s">Rules checked on ${CHECKED}. This is a guide, not legal advice.</p>`]},
+laws:()=>["w lp",`<div><button class="t" id="home">Back</button></div><h1 tabindex="-1">The laws we check</h1><p class="lead">Your answers are checked against five EU laws. A few more come up as a hint when your field has rules of its own. Every link opens the official text on EUR-Lex.</p><ul class="lawlist">${LAWS.map(l=>`<li><h2>${l[0]}</h2><p class="g s">${l[1]}</p><p>${esc(l[2])}</p><p>${esc(l[3])}</p><p>${out(l[4],"Read the law")}</p></li>`).join("")}</ul><h2 class="more-h">Also mentioned as a hint</h2><ul class="hints">${MORE.map(l=>`<li><span><b>${l[0]}</b><span class="g"> · ${esc(l[2])}</span></span>${out(l[3],l[1])}</li>`).join("")}</ul><p class="foot g s">Rules checked on ${CHECKED}. This is a guide, not legal advice. Hello, Brussels is not connected to the EU or its institutions.</p>`],
 scan:()=>{const site=window.helloScan?.siteReady;return["w scan",`<div><button class="t" data-go="start">Back</button></div><h1 tabindex="-1">Show Brussels what you built.</h1><p class="lead g">Paste a link to your GitHub repo${site?" or your website":""}. We'll tick the answers we can, and you check the rest.</p><form id="sf" novalidate><label class="sub" for="url">${site?"GitHub repo or website":"Public GitHub repo"}</label><input id="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github.com/you/your-app"><button class="b">Take a look</button></form><p class="msg" id="m" role="status"></p><div class="drop" id="drop"><p>Private repo? Drop your package.json, requirements.txt or .env.example here.</p><label class="b l">Choose files<input type="file" id="fi" multiple hidden></label><p class="g s">These files stay in your browser. From .env files we read only the names, never the values.</p></div><p class="note g s">For a GitHub link, your browser reads the public files straight from GitHub.${site?" For a website, our server opens the home page once.":""} Nothing is saved.</p>${FOOT}`]},
 found:()=>{const s=sc,n=Object.values(a).flat().length,src={repo:"in "+esc(s.name),files:"in your files",site:"on "+esc(s.name)}[s.source];
  const lead=(s.found.length?(n?`That ticks ${n===1?"1 answer":n+" answers"} for you. You'll check each one on the way.`:"None of it ticks an answer, but it may help.")+" ":"")+(s.source==="site"?"We looked at the home page only, without running its scripts.":`We read ${s.read===1?"1 file":s.read+" files"}${s.partial?", and the repo is big, so we saw only part of it":""}.`)+" If something isn't here, it may still be in your product.";
@@ -230,10 +281,11 @@ async function savePdf(b){const m=$("m");b.disabled=true;m.textContent="Making y
  catch(e){m.textContent=e?.code==="declined"?"":"The PDF didn't work. Please try again."}
  finally{b.disabled=false}}
 async function copy(t){const m=$("m");try{await navigator.clipboard.writeText(t);m.textContent="Copied."}catch{const x=document.createElement("textarea");x.value=t;x.readOnly=true;x.style.cssText="width:100%;height:120px;font:15px sans-serif";m.textContent="Copy it from here:";m.after(x);x.select()}}
-const ok=v=>{if(v==="start"||v==="scan")return true;if(v==="found")return!!sc;const p=path(),m=/^q(\d+)$/.exec(v);if(m){const i=p.indexOf(m[1]);return i>=0&&p.slice(0,i).every(done)}
+const ok=v=>{if(v==="start"||v==="scan"||v==="laws")return true;if(v==="found")return!!sc;const p=path(),m=/^q(\d+)$/.exec(v);if(m){const i=p.indexOf(m[1]);return i>=0&&p.slice(0,i).every(done)}
  if(!(v==="result"||v==="share"||v.startsWith("why-"))||!p.every(done))return false;return v!=="share"||!has("1","1c","1d")&&result().mode==="ok"};
 let last=0;
-function show(v,focus=true){if(!ok(v))v="start";view=v;const m=/^q(\d+)$/.exec(v),[c,h]=m?V.q(+m[1]):v.startsWith("why-")?V.why(v.slice(4)):V[v]();
+let lastView="start";
+function show(v,focus=true){if(!ok(v))v="start";if(v==="laws"&&view!=="laws")lastView=view;view=v;const m=/^q(\d+)$/.exec(v),[c,h]=m?V.q(+m[1]):v.startsWith("why-")?V.why(v.slice(4)):V[v]();
  const el=$("app");el.className=c;el.innerHTML=h;scrollTo(0,0);
  if(m){const n=+m[1],w=$("walk"),set=x=>{w.style.left=x*10+"%";$("fill").style.width=x*10+"%"};if(n<last)w.classList.add("back");set(last||0);w.offsetWidth;w.classList.add("go");set(n);last=n}else if(v==="start")last=0;
  if(view==="result"&&!has("1","1c","1d"))pdfLib().catch(()=>{});
@@ -254,6 +306,7 @@ $("app").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  if(b.dataset.go)go(b.dataset.go);
  else if(b.id==="back"){const p=path(),i=p.indexOf(view.slice(1));go(i>0?"q"+p[i-1]:sc?"found":"start")}
  else if(b.id==="up")go("result");
+ else if(b.id==="home")go(lastView);
  else if(b.id==="again"){a={};sc=null;last=0;go("start")}
  else if(b.id==="copy")copy(`I said hello to Brussels. ${laws(result().n)}, 0 panic.\nWhich EU rules apply to your product?\nhttps://tatiana-vorontsova.github.io/hello-brussels/`);
  else if(b.id==="pdf")savePdf(b);
