@@ -57,6 +57,7 @@ const SIG=[
  file:[/(^|\/)platformio\.ini$/,/\.ino$/,/(^|\/)sdkconfig(\.defaults)?$/,/(^|\/)west\.yml$/,/\.ioc$/]}
 ];
 
+const T=(s,v={})=>typeof window!=="undefined"&&window.t?window.t(s,v):s.replace(/\{(\w+)\}/g,(_,k)=>v[k]);
 const norm=s=>s.toLowerCase().replace(/[_.]/g,"-");
 const depHit=(name,pats)=>{const n=norm(name);return pats.find(p=>p.endsWith("*")?n.startsWith(norm(p.slice(0,-1))):n===norm(p))};
 
@@ -89,11 +90,11 @@ function read(file,text,out){const k=kindOf(file),b=base(file).toLowerCase(),add
 /* match what we read against the signals */
 function match(out,paths=[]){const found=[];
  for(const s of SIG){const hits=[],later=[];
-  for(const [n,f] of out.deps){const p=s.dep&&depHit(n,s.dep);if(p)(p.endsWith("*")?later:hits).push(n+" in "+f)}
-  for(const [n,f] of out.env)if(s.env?.includes(n))hits.push(n+" in "+f);
-  for(const [t,f] of out.code){const lt=t.toLowerCase();const c=s.code?.find(x=>lt.includes(x));if(c)hits.push(c+" in "+f)}
+  for(const [n,f] of out.deps){const p=s.dep&&depHit(n,s.dep);if(p)(p.endsWith("*")?later:hits).push(T("{x} in {file}",{x:n,file:f}))}
+  for(const [n,f] of out.env)if(s.env?.includes(n))hits.push(T("{x} in {file}",{x:n,file:f}));
+  for(const [t,f] of out.code){const lt=t.toLowerCase();const c=s.code?.find(x=>lt.includes(x));if(c)hits.push(T("{x} in {file}",{x:c,file:f}))}
   for(const p of paths)if(s.file?.some(r=>r.test(p)))hits.push(p);
-  if(s.id==="app")for(const f of out.ext)hits.push("browser extension manifest: "+f);
+  if(s.id==="app")for(const f of out.ext)hits.push(T("browser extension manifest: {file}",{file:f}));
   hits.push(...later);if(hits.length)found.push({id:s.id,a:s.a,q:s.q||(s.a[0]&&qOf(s.a[0])),t:s.t,hits:[...new Set(hits)].slice(0,4)})}
  return found}
 const qOf=id=>/^[st]/.test(id)?"10":id.replace(/\D.*/,"");
@@ -129,20 +130,20 @@ async function files(list){const out={deps:[],env:[],code:[],ext:[]},names=[];
 /* website: the scanner loads the home page once and sends back the page and its cookie names */
 const CMP=[["Cookiebot","cookiebot.com"],["OneTrust","onetrust"],["Usercentrics","usercentrics"],["CookieYes","cookieyes"],["iubenda","iubenda"],["Klaro","klaro"],["Osano","osano.com"],["Termly","termly.io"],["Didomi","didomi"],["Complianz","complianz"],["Axeptio","axept.io"],["Cookie Script","cookie-script.com"],["Borlabs","borlabs"],["CookieFirst","cookiefirst"]];
 const TRACK_COOKIE=/^(_ga|_gid|_gat|_gcl|_fbp|_fbc|_hj|_clck|_clsk|ajs_|mp_|ph_|_pk_|_uetsid|_uetvid|_ttp|li_|_scid|_ym)/i;
-function siteFacts(page){const h=page.html||"",lh=h.toLowerCase(),out={deps:[],env:[],code:[[h,"the home page"]],ext:[]},found=match(out).filter(f=>f.id!=="web");
- found.unshift({id:"web",a:["8a"],q:"8",t:"Opens in a browser",hits:["it's a website"]});
+function siteFacts(page){const h=page.html||"",lh=h.toLowerCase(),out={deps:[],env:[],code:[[h,T("the home page")]],ext:[]},found=match(out).filter(f=>f.id!=="web");
+ found.unshift({id:"web",a:["8a"],q:"8",t:"Opens in a browser",hits:[T("it's a website")]});
  const add=(id,a,t,hit)=>{const f=found.find(x=>x.id===id);if(f)f.hits.push(hit);else found.push({id,a,q:qOf(a[0]||"9"),t,hits:[hit]})};
- if(/<input[^>]+type=["']?(email|password)/i.test(h)||/href=["'][^"']*\/(log-?in|sign-?in|sign-?up|register|account)\b/i.test(h))add("accounts",["6b"],"Has user accounts","a sign-in or email form");
- const tc=(page.cookies||[]).filter(c=>TRACK_COOKIE.test(c));if(tc.length)add("analytics",["7a"],"Has analytics or tracking pixels","tracking cookies before any click: "+tc.slice(0,4).join(", "));
- if(/apps\.apple\.com|play\.google\.com\/store|chromewebstore\.google\.com|chrome\.google\.com\/webstore|addons\.mozilla\.org/i.test(h))add("app",["8b"],"Is installed as an app or extension","a link to an app store");
- if(lh.includes("cdn.shopify.com")||lh.includes("woocommerce"))add("pay",[],"Looks like an online shop","Shopify or WooCommerce");
+ if(/<input[^>]+type=["']?(email|password)/i.test(h)||/href=["'][^"']*\/(log-?in|sign-?in|sign-?up|register|account)\b/i.test(h))add("accounts",["6b"],"Has user accounts",T("a sign-in or email form"));
+ const tc=(page.cookies||[]).filter(c=>TRACK_COOKIE.test(c));if(tc.length)add("analytics",["7a"],"Has analytics or tracking pixels",T("tracking cookies before any click: {list}",{list:tc.slice(0,4).join(", ")}));
+ if(/apps\.apple\.com|play\.google\.com\/store|chromewebstore\.google\.com|chrome\.google\.com\/webstore|addons\.mozilla\.org/i.test(h))add("app",["8b"],"Is installed as an app or extension",T("a link to an app store"));
+ if(lh.includes("cdn.shopify.com")||lh.includes("woocommerce"))add("pay",[],"Looks like an online shop",T("Shopify or WooCommerce"));
  /* things worth a look; they don't tick answers */
  const notes=[],cmp=CMP.find(c=>lh.includes(c[1]));
- if(cmp)notes.push(["ok","Has a cookie banner ("+cmp[0]+")"]);
- const early=(page.cookies||[]).length;if(early)notes.push(["look","Sets "+(early===1?"1 cookie":early+" cookies")+" before anyone clicks: "+page.cookies.slice(0,5).join(", ")+(early>5?"…":"")]);
- if(/href=["'][^"']*(privacy|datenschutz|privacidad|confidentialit|privaatsus|politika-konfidenc)/i.test(h)||/>\s*privacy/i.test(h))notes.push(["ok","Links to a privacy policy"]);else notes.push(["look","No link to a privacy policy on the home page"]);
- if(!/<html[^>]*\slang=["']?[a-z]/i.test(h))notes.push(["look","The page doesn't say its language (no lang on <html>)"]);
- const imgs=[...h.matchAll(/<img\b[^>]*>/gi)].map(m=>m[0]),noalt=imgs.filter(i=>!/\salt=/i.test(i)).length;if(noalt)notes.push(["look",(noalt===1?"1 image has":noalt+" images have")+" no alt text"]);
+ if(cmp)notes.push(["ok",T("Has a cookie banner ({name})",{name:cmp[0]})]);
+ const early=(page.cookies||[]).length;if(early){const list=page.cookies.slice(0,5).join(", ")+(early>5?"…":"");notes.push(["look",early===1?T("Sets 1 cookie before anyone clicks: {list}",{list}):T("Sets {n} cookies before anyone clicks: {list}",{n:early,list})])}
+ if(/href=["'][^"']*(privacy|datenschutz|privacidad|confidentialit|privaatsus|politika-konfidenc)/i.test(h)||/>\s*privacy/i.test(h))notes.push(["ok",T("Links to a privacy policy")]);else notes.push(["look",T("No link to a privacy policy on the home page")]);
+ if(!/<html[^>]*\slang=["']?[a-z]/i.test(h))notes.push(["look",T("The page doesn't say its language (no lang on <html>)")]);
+ const imgs=[...h.matchAll(/<img\b[^>]*>/gi)].map(m=>m[0]),noalt=imgs.filter(i=>!/\salt=/i.test(i)).length;if(noalt)notes.push(["look",noalt===1?T("1 image has no alt text"):T("{n} images have no alt text",{n:noalt})]);
  return{source:"site",name:page.url,read:1,found,notes,js:true}}
 async function site(u,fetcher=fetch){if(!SITE_SCANNER)throw err("nosite");let url=u.trim();if(!/^https?:\/\//i.test(url))url="https://"+url;
  try{new URL(url)}catch{throw err("link")}

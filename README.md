@@ -18,6 +18,10 @@ Open: https://tatiana-vorontsova.github.io/hello-brussels/
 - `pdf.js`: the PDF checklist, with jsPDF and the font inside
 - `scan.js`: reads a repo, dropped files or a website and suggests answers
 - `worker/`: the website scanner, a Cloudflare Worker at hello-brussels-scan.tanyavares.workers.dev. It opens the home page once and sends back its HTML and cookie names. The code there is pasted by hand from `worker/site-scan.js`: update both together.
+- `i18n/`: translations. `de.json`, `fr.json`, `es.json` map each English text to its translation; `extract.js` lists every text that needs one (`keys.json`).
+- `build.js`: makes `de/`, `fr/` and `es/` from `index.html` and the translations. Run `node i18n/extract.js && node build.js` after any change to the texts, and add the new texts to every language file. Never edit `de/`, `fr/` or `es/` by hand.
+
+English is the reference. The other languages were translated with AI and are marked as not yet checked by a native speaker.
 
 ## Third-party parts
 
