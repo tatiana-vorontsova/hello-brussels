@@ -385,11 +385,10 @@ const high=(t,s,w,b,lh=1.4)=>lines(t,s,w,b).length*s*lh;
 const rule=()=>{doc.setDrawColor(LINE);doc.setLineWidth(.75);doc.line(M,y,W-M,y)};
 const dot=(l,x,cy)=>{doc.setLineWidth(1.4);if(l==="Stop"||l==="High-risk"){doc.setFillColor(INK);doc.rect(x,cy-4,8,8,"F")}else if(l==="Applies"){doc.setFillColor(BLUE);doc.circle(x+4,cy,4,"F")}else{doc.setDrawColor(l==="Probably not"?"#8a8a8a":BLUE);doc.circle(x+4,cy,3.4,"S")}};
 /* page 1 */
-if(d.bird)doc.addImage(d.bird,"PNG",W-M-104,y-6,104,86.7);
+if(d.bird){doc.addImage(d.bird,"PNG",M-4,y,104,86.7);y+=100}
 text("Hello, Brussels.",12,{b:1,after:16});
-text("Your EU rules checklist",28,{lh:1.15,w:d.bird?350:CW,after:8});
-text(d.sub,12.5,{c:GREY,w:d.bird?350:CW,after:20});
-y=Math.max(y,M+104);
+text("Your EU rules checklist",28,{lh:1.15,after:8});
+text(d.sub,12.5,{c:GREY,after:20});
 for(const l of d.laws){room(26);rule();dot(l.label,M,y+13);font(11.5,INK,1);doc.text(l.name,M+18,y+17);font(11,l.label==="High-risk"||l.label==="Stop"?INK:GREY,l.label==="High-risk"||l.label==="Stop");doc.text(l.label,W-M,y+17,{align:"right"});y+=26}
 rule();
 const tasks=(h,intro,list)=>{if(!list.length)return;const first=high(list[0].do,12,CW-28,1)+40;room(56+first);y+=30;text(h,19,{lh:1.2,after:intro?3:10});if(intro)text(intro,11,{c:GREY,after:12});

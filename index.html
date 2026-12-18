@@ -215,7 +215,7 @@ async function runScan(u,fl){const m=$("m"),b=document.querySelector("#sf .b");i
  try{if(!window.helloScan)throw Error("github");sc=fl?await helloScan.files([...fl]):await helloScan.scan(u);prefill();last=0;go("found")}
  catch(e){if(view==="scan")$("m").textContent=MSG[e.code]||MSG.github}finally{if(b)b.disabled=false}}
 /* PDF: built in the browser, nothing is sent */
-let lib;const pdfLib=()=>lib||(lib=new Promise((y,n)=>{const s=document.createElement("script");s.src="pdf.js?v=2";s.onload=()=>y();s.onerror=()=>{lib=null;n(Error("pdf.js"))};document.head.append(s)}));
+let lib;const pdfLib=()=>lib||(lib=new Promise((y,n)=>{const s=document.createElement("script");s.src="pdf.js?v=3";s.onload=()=>y();s.onerror=()=>{lib=null;n(Error("pdf.js"))};document.head.append(s)}));
 const birdPng=()=>new Promise(y=>{const i=new Image;i.onload=()=>{const c=document.createElement("canvas");c.width=800;c.height=667;c.getContext("2d").drawImage(i,0,0,800,667);y(c.toDataURL("image/png"))};i.onerror=()=>y(null);i.src="data:image/svg+xml,"+encodeURIComponent(bird(800,"still"))});
 async function pdfBlob(){await pdfLib();const r=result(),all=Object.assign({},...Q.map(q=>q[4]),SIZE),task=t=>({do:t[3],title:t[1],law:t[5],when:due(t)?"Be ready by "+due(t)+".":t[5]===OT?"":"Already in force."});
  const sub=document.querySelector(".top p")?.textContent||"";
