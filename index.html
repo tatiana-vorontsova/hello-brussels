@@ -302,6 +302,10 @@ $("app").addEventListener("change",e=>{if(e.target.id==="fi"){if(e.target.files.
  if($("size"))$("size").hidden=!v.includes("9a");mark()});
 const mark=()=>{const q=Q[view.slice(1)-1];if(q&&done(q[0]))$("e").textContent=""};
 $("app").addEventListener("submit",e=>{e.preventDefault();if(view==="scan"){runScan($("url").value);return}const k=view.slice(1);if(!done(k)){$("e").textContent=a[k]?.length?"Tell us your size first.":Q[k-1][3]?"Pick at least one.":"Pick one.";return}const p=path(),n=p[p.indexOf(k)+1];go(n?"q"+n:"result")});
+/* one-answer questions move on by themselves after a tap or click; arrow keys only change the answer */
+let ptr=0;$("app").addEventListener("pointerdown",e=>{if(e.target.closest(".o"))ptr=Date.now()});
+$("app").addEventListener("click",e=>{const r=e.target.closest('input[type="radio"][name="q"]');if(!r||Date.now()-ptr>1500)return;ptr=0;const v=view;
+ setTimeout(()=>{if(view===v&&r.checked)$("f")?.requestSubmit()},280)});
 $("app").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.go)go(b.dataset.go);
  else if(b.id==="back"){const p=path(),i=p.indexOf(view.slice(1));go(i>0?"q"+p[i-1]:sc?"found":"start")}
