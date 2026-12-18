@@ -59,6 +59,16 @@ details{padding-top:14px;font-size:15px;color:var(--grey)}summary{display:inline
 .todo{padding-top:36px}.todo ol{display:flex;flex-direction:column;gap:20px;padding-top:16px}.todo li{display:flex;gap:12px}.todo li>b{flex:none;width:16px;color:var(--blue);font-weight:600}.todo li p+p{font-size:15px;margin-top:3px}
 .more{padding:20px 0 0 28px;font-size:15px}.never{margin-top:32px;padding-top:18px;border-top:1px solid var(--line);font-size:15px}
 .act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding-top:32px}.r:not(.hard) .act{justify-content:center}.msg{min-height:22px;font-size:15px;color:var(--grey);padding-top:10px}
+/* scan */
+.scan h1{padding-top:18px}.scan .lead{margin-top:10px;font-size:18px}
+#sf{display:flex;flex-direction:column;gap:12px;padding-top:24px}#sf .sub{padding:0}#sf .b{align-self:flex-start}
+#url{width:100%;min-height:52px;padding:0 18px;border:1.5px solid var(--line);border-radius:16px;font:inherit;color:inherit;background:#fff}#url:focus{outline:none;border-color:var(--ink)}
+.drop{margin-top:28px;padding:20px;border:1.5px dashed var(--line);border-radius:16px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;font-size:16px}.drop.on{border-color:var(--ink)}
+.drop .b{display:inline-flex;align-items:center}.drop .b:has(:focus-visible){outline:2px solid var(--ink);outline-offset:3px}
+.found{padding-top:24px}.w .found li{display:flex;flex-direction:row;gap:12px;padding:14px 0;border-top:1px solid var(--line)}.found .k{flex:none;width:11px;height:11px;margin-top:6px;border-radius:6px;border:2px solid #8a8a8a}.found li p+p{margin-top:3px}
+.scan h2{padding-top:28px}.scan .note{padding-top:20px}
+.hint{display:flex;gap:10px;margin:-6px 0 16px;font-size:15px;color:var(--grey)}.hint i{flex:none;width:9px;height:9px;margin-top:6px;border-radius:5px;background:var(--blue)}
+.ln{text-decoration:underline;text-underline-offset:3px}.start .ln{margin-top:10px;font-size:16px}
 /* why */
 .w{padding-top:16px}.w h1{padding-top:18px}.w .lead{margin-top:10px;font-size:18px}.w ul{padding-top:24px}.w li{display:flex;flex-direction:column;gap:6px;padding:18px 0;border-top:1px solid var(--line)}.w li h2{font-size:18px}.w li p{font-size:16px}.w .tag{font-size:14px;color:var(--grey)}
 /* share */
@@ -75,6 +85,7 @@ details{padding-top:14px;font-size:15px;color:var(--grey)}summary{display:inline
 <body>
 <p class="beta">Beta. Rules not yet reviewed by a lawyer.</p>
 <main id="app" class="start"><div class="in"><h1>Hello, Brussels.</h1><p class="lead g">You built something. Find out which EU rules apply to it.</p></div></main>
+<script src="scan.js"></script>
 <script>
 {
 const Q=[
@@ -141,7 +152,7 @@ const SEV=["Stop","High-risk","Applies","Ask a lawyer","Check this","Probably no
 const DUE={"6":0,"7":0,"8":0,"9":0,"10":0,"11":0,"12":0,"13":0,"39":0,"14":"2 August 2028","32":"11 December 2027","34":"11 December 2027"};
 const due=r=>r[0] in DUE?DUE[r[0]]||"2 December 2027":"";
 const when=r=>due(r)?+new Date(due(r)):0;
-let a={},view="start";
+let a={},view="start",sc=null;
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const slug=l=>l.toLowerCase().replace(/[^a-z]+/g,"-");
 const bird=(w,sw=3)=>`<svg class="bird" width="${w}" height="${Math.round(w*.82)}" viewBox="10 14 200 164" fill="none" stroke="#141414" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M99 143v25M99 168l11 3M99 168l-8 3M119 139v29M119 168l11 3M119 168l-8 3"/><path d="M127 66C108 72 84 82 64 98L20 112l11 7-7 8 27-4c14 18 46 24 70 14 27-11 39-38 38-70 2-5 3-10 3-16 0-15-10-25-23-25s-22 11-20 24c1 7 4 12 8 16z" fill="#fff"/><path d="M70 103c20-12 47-10 64 2-12 19-42 24-68 11M84 112c12 3 24 2 34-3"/><path d="M161 45l15 6-14 6"/><circle cx="145" cy="45" r="3.2" fill="#141414" stroke="none"/><path d="M132 72c8 5 18 5 27 0"/><g transform="rotate(9 172 70)"><rect x="152" y="55" width="46" height="31" rx="2" fill="#1f3df5" stroke="none"/><path d="M153 57l22 16 22-16" stroke="#fff" stroke-width="2.4"/></g></svg>`;
@@ -168,9 +179,9 @@ const laws=n=>n===1?"1 law applies":n+" laws apply";
 function because(l,set){const ids=new Set;for(const r of l.rules)for(const m of r[6].matchAll(/(!?)([0-9st][a-g])/g)){if(m[1]){if(m[2]==="6a")(a["6"]||[]).forEach(x=>ids.add(x));if(m[2]==="tf")(a["10"]||[]).forEach(x=>ids.add(x))}else if(set.has(m[2]))ids.add(m[2])}
  const all=Object.assign({},...Q.map(q=>q[4]),SIZE);return Object.keys(all).filter(k=>ids.has(k)).map(k=>"“"+all[k]+"”")}
 const V={
-start:()=>["start",`<div class="in">${bird(232)}<h1 tabindex="-1">Hello, Brussels.</h1><p class="lead g">You built something. Find out which EU rules apply to it.</p><p class="what g">Website, app, SaaS, online shop or internal tool.</p><button class="b" data-go="q1">Say hello</button><p class="n g">10 questions. 2 minutes. No legalese.<br>Your answers stay in your browser. We don't save them.</p></div>${FOOT}`],
+start:()=>["start",`<div class="in">${bird(232)}<h1 tabindex="-1">Hello, Brussels.</h1><p class="lead g">You built something. Find out which EU rules apply to it.</p><p class="what g">Website, app, SaaS, online shop or internal tool.</p><button class="b" data-go="q1">Say hello</button><button class="t ln" data-go="scan">Or start from your GitHub repo</button><p class="n g">10 questions. 2 minutes. No legalese.<br>Your answers stay in your browser. We don't save them.</p></div>${FOOT}`],
 q:n=>{const q=Q[n-1],v=a[q[0]]||[],ty=q[3]?"checkbox":"radio",opt=(o,t,nm)=>Object.entries(o).map(([k,s])=>`<label class="o"><span>${esc(s)}</span><input type="${t}" name="${nm}" id="o-${k}" value="${k}" ${v.includes(k)?"checked":""}></label>`).join("");
- return["q",`<div class="bar"><div class="track"><i id="fill"></i><div class="walk" id="walk">${bird(64,5)}</div></div><span>${n}/10</span></div><form id="f" style="display:contents"><h1 tabindex="-1" id="h">${esc(q[1])}</h1><fieldset aria-labelledby="h">${opt(q[4],ty,"q")}</fieldset>${q[0]==="9"?`<div id="size" ${v.includes("9a")?"":"hidden"}><p class="sub" id="sh">How big are you?</p><fieldset aria-labelledby="sh">${opt(SIZE,"radio","size")}</fieldset></div>`:""}<details><summary>What does this mean?</summary><p>${esc(q[2])}</p></details><div class="nav"><button type="button" class="t" id="back">Back</button><span class="e" id="e" role="status"></span><button class="b" id="next">Next</button></div></form>`]},
+ return["q",`<div class="bar"><div class="track"><i id="fill"></i><div class="walk" id="walk">${bird(64,5)}</div></div><span>${n}/10</span></div><form id="f" style="display:contents"><h1 tabindex="-1" id="h">${esc(q[1])}</h1>${hint(q[0])}<fieldset aria-labelledby="h">${opt(q[4],ty,"q")}</fieldset>${q[0]==="9"?`<div id="size" ${v.includes("9a")?"":"hidden"}><p class="sub" id="sh">How big are you?</p><fieldset aria-labelledby="sh">${opt(SIZE,"radio","size")}</fieldset></div>`:""}<details><summary>What does this mean?</summary><p>${esc(q[2])}</p></details><div class="nav"><button type="button" class="t" id="back">Back</button><span class="e" id="e" role="status"></span><button class="b" id="next">Next</button></div></form>`]},
 result:()=>{if(has("1","1d"))return["r",`<div class="top">${bird(150,3.4)}<h1 tabindex="-1">It's only for you, so relax.</h1><p class="g">Come back before you share it with anyone.</p></div><div class="act"><button class="b" id="again">Start again</button></div>${FOOT}`];
  if(has("1","1c"))return["r",`<div class="top">${bird(150,3.4)}<h1 tabindex="-1">You may not need most of these rules.</h1><p class="g">But if you or your company is based in the EU, the <a href="https://gdpr-info.eu/art-3-gdpr/">GDPR still applies</a>.</p></div><div class="act"><button class="b" id="again">Start again</button></div>${FOOT}`];
  const r=result(),hard=r.mode!=="ok",none=!r.n&&!r.todo.length;
@@ -181,8 +192,23 @@ result:()=>{if(has("1","1d"))return["r",`<div class="top">${bird(150,3.4)}<h1 ta
  return["r"+(hard?" hard":""),`<div class="top">${hard?"":bird(150,3.4).replace('class="bird"','class="bird" style="transform:scaleX(-1)"')}<h1 tabindex="-1">${h}</h1><p class="g">${p}</p></div><ul class="laws">${r.laws.map(l=>`<li><button data-go="why-${slug(l.name)}"><i class="k ${dot(l.label)}"></i><b>${l.name}</b><span>${l.label}</span><svg width="9" height="16" viewBox="0 0 9 16" fill="none" stroke="#8a8a8a" stroke-width="2" aria-hidden="true"><path d="M1 1l7 7-7 7"/></svg></button></li>`).join("")}</ul>${r.todo.length?`<section class="todo"><h2>${["","One thing","Two things","Three things"][r.todo.length]} to do this week</h2><ol>${r.todo.map((t,i)=>`<li><b>${i+1}</b><div><p>${esc(t[3])}</p><p class="g">${t[5]}: ${esc(t[1])}</p></div></li>`).join("")}</ol></section>`:""}${r.later.length?`<p class="more g">${r.later.length===1?"One more thing":r.later.length+" more things"} to do after that: see the PDF.</p>`:""}${r.ai?`<p class="never g">Never OK in the EU: tricking people into harmful choices, social scoring, collecting faces from the internet to build a database.</p>`:""}<div class="act"><button class="b" id="pdf">Download PDF</button>${hard?`<button class="b l" id="list">Copy the list</button>`:`<button class="b l" data-go="share">Share</button>`}<button class="t" id="again">Start again</button></div><p class="msg" id="m" role="status"></p>${FOOT}`]},
 why:s=>{const r=result(),l=r.laws.find(x=>slug(x.name)===s);if(!l)return V.result();const b=because(l,r.set);
  return["w",`<div><button class="t" id="up">Back to the result</button></div><h1 tabindex="-1">${l.name===OT?"Why my field?":l.name===AI||l.name===GD||l.name===CR?"Why the "+l.name+"?":"Why "+l.name.toLowerCase()+"?"}</h1><p class="lead g">${b.length?"Because you said: "+esc(b.join(", "))+".":""}</p><ul>${l.rules.map(x=>`<li><span class="tag">${x[4]}</span><h2>${esc(x[1])}</h2><p class="g">${esc(x[2])}</p><p>${esc(x[3])}</p><span class="tag">${x[8].map(k=>`<a href="${k[1]}" target="_blank" rel="noopener">${esc(k[0])}</a>`).join(", ")}</span></li>`).join("")}</ul><p class="foot g s">Rules checked on ${CHECKED}. This is a guide, not legal advice.</p>`]},
+scan:()=>{const site=window.helloScan?.siteReady;return["w scan",`<div><button class="t" data-go="start">Back</button></div><h1 tabindex="-1">Show Brussels what you built.</h1><p class="lead g">Paste a link to your GitHub repo${site?" or your website":""}. We'll tick the answers we can, and you check the rest.</p><form id="sf" novalidate><label class="sub" for="url">${site?"GitHub repo or website":"Public GitHub repo"}</label><input id="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github.com/you/your-app"><button class="b">Take a look</button></form><p class="msg" id="m" role="status"></p><div class="drop" id="drop"><p>Private repo? Drop your package.json, requirements.txt or .env.example here.</p><label class="b l">Choose files<input type="file" id="fi" multiple hidden></label><p class="g s">These files stay in your browser. From .env files we read only the names, never the values.</p></div><p class="note g s">For a GitHub link, your browser reads the public files straight from GitHub.${site?" For a website, our server opens the home page once.":""} Nothing is saved.</p>${FOOT}`]},
+found:()=>{const s=sc,n=Object.values(a).flat().length,src={repo:"in "+esc(s.name),files:"in your files",site:"on "+esc(s.name)}[s.source];
+ const lead=(s.found.length?(n?`That ticks ${n===1?"1 answer":n+" answers"} for you. You'll check each one on the way.`:"None of it ticks an answer, but it may help.")+" ":"")+(s.source==="site"?"We looked at the home page only, without running its scripts.":`We read ${s.read===1?"1 file":s.read+" files"}${s.partial?", and the repo is big, so we saw only part of it":""}.`)+" If something isn't here, it may still be in your product.";
+ return["w scan",`<div><button class="t" data-go="scan">Try another link</button></div><h1 tabindex="-1">${s.found.length?"Here's what Brussels noticed "+src+".":"Brussels didn't spot much "+src+"."}</h1><p class="lead g">${lead}</p>${s.found.length?`<ul class="found">${s.found.map(f=>`<li><i class="k ${f.a.length?"on":""}"></i><div><p>${esc(f.t)}</p><p class="g s">${esc(f.hits.join("; "))}</p></div></li>`).join("")}</ul>`:""}${s.notes?.length?`<h2>Worth a look</h2><ul class="found">${s.notes.map(x=>`<li><i class="k ${x[0]==="ok"?"on":"ask"}"></i><p>${esc(x[1])}</p></li>`).join("")}</ul>`:""}<div class="act" style="justify-content:flex-start"><button class="b" data-go="q1">Check the answers</button></div>${FOOT}`]},
 share:()=>{const r=result(),n=r.n;return["w",`<div><button class="t" id="up">Back to the result</button></div><h1 tabindex="-1">Share your card</h1><div class="card"><div><p><strong>I said hello to Brussels.</strong><em>${laws(n)}, 0 panic.</em></p>${bird(200,3)}<small>Hello, Brussels.</small><small>Which EU rules apply to your product?</small></div></div><div class="act" style="justify-content:flex-start"><button class="b" id="copy">Copy the text</button></div><p class="msg" id="m" role="status"></p>${FOOT}`]}
 };
+/* scan: suggestions from a repo, files or a site; the person checks each answer */
+const qOf=id=>/^[st]/.test(id)?"10":id.replace(/\D.*/,"");
+function prefill(){a={};for(const f of sc.found)for(const x of f.a){const k=qOf(x),q=Q.find(y=>y[0]===k);if(!q)continue;
+ if(!q[3]){if(!a[k]||x==="2a")a[k]=[x]}else a[k]=[...new Set([...(a[k]||[]).filter(y=>y!==q[5]),x])]}}
+function hint(k){const f=sc?.found.filter(x=>x.q===k);if(!f?.length)return"";const src={repo:"your repo",files:"your files",site:"your site"}[sc.source],tick=f.some(x=>x.a.length);
+ return`<div class="hint"><i></i><p>From ${src}: ${esc(f.map(x=>x.t.charAt(0).toLowerCase()+x.t.slice(1)+" ("+x.hits[0]+")").join("; "))}.${tick?" We ticked it for you. Untick it if it's wrong.":""}</p></div>`}
+const MSG={link:"That doesn't look like a GitHub link. Try github.com/you/your-app.",private:"We can't see this repo. It may be private. Drop its files below instead.",limit:"GitHub asks us to slow down. Try again in a few minutes, or drop the files below.",github:"GitHub didn't answer. Try again in a minute.",nosite:"For now we can read GitHub repos only. Website checks are coming soon.",site:"We couldn't open that site. Check the address and try again.",blocked:"We can't open that address.",nofiles:"Nothing here we can read. Try package.json, requirements.txt or .env.example."};
+async function runScan(u,fl){const m=$("m"),b=document.querySelector("#sf .b");if(!fl&&!u.trim()){m.textContent="Paste a link first.";return}
+ if(b)b.disabled=true;m.textContent=fl?"Reading your files…":"Taking a look…";
+ try{if(!window.helloScan)throw Error("github");sc=fl?await helloScan.files([...fl]):await helloScan.scan(u);prefill();last=0;go("found")}
+ catch(e){if(view==="scan")$("m").textContent=MSG[e.code]||MSG.github}finally{if(b)b.disabled=false}}
 /* PDF: built in the browser, nothing is sent */
 let lib;const pdfLib=()=>lib||(lib=new Promise((y,n)=>{const s=document.createElement("script");s.src="pdf.js";s.onload=()=>y();s.onerror=()=>{lib=null;n(Error("pdf.js"))};document.head.append(s)}));
 const birdPng=()=>new Promise(y=>{const i=new Image;i.onload=()=>{const c=document.createElement("canvas");c.width=800;c.height=656;c.getContext("2d").drawImage(i,0,0,800,656);y(c.toDataURL("image/png"))};i.onerror=()=>y(null);i.src="data:image/svg+xml,"+encodeURIComponent(bird(800,3.4).replace("<svg",'<svg xmlns="http://www.w3.org/2000/svg"'))});
@@ -199,7 +225,7 @@ async function savePdf(b){const m=$("m");b.disabled=true;m.textContent="Making y
  catch(e){m.textContent=e?.code==="declined"?"":"The PDF didn't work. Please try again."}
  finally{b.disabled=false}}
 async function copy(t){const m=$("m");try{await navigator.clipboard.writeText(t);m.textContent="Copied."}catch{const x=document.createElement("textarea");x.value=t;x.readOnly=true;x.style.cssText="width:100%;height:120px;font:15px sans-serif";m.textContent="Copy it from here:";m.after(x);x.select()}}
-const ok=v=>{if(v==="start")return true;const p=path(),m=/^q(\d+)$/.exec(v);if(m){const i=p.indexOf(m[1]);return i>=0&&p.slice(0,i).every(done)}
+const ok=v=>{if(v==="start"||v==="scan")return true;if(v==="found")return!!sc;const p=path(),m=/^q(\d+)$/.exec(v);if(m){const i=p.indexOf(m[1]);return i>=0&&p.slice(0,i).every(done)}
  if(!(v==="result"||v==="share"||v.startsWith("why-"))||!p.every(done))return false;return v!=="share"||!has("1","1c","1d")&&result().mode==="ok"};
 let last=0;
 function show(v,focus=true){if(!ok(v))v="start";view=v;const m=/^q(\d+)$/.exec(v),[c,h]=m?V.q(+m[1]):v.startsWith("why-")?V.why(v.slice(4)):V[v]();
@@ -209,7 +235,7 @@ function show(v,focus=true){if(!ok(v))v="start";view=v;const m=/^q(\d+)$/.exec(v
  if(focus)el.querySelector("h1").focus({preventScroll:true})}
 function go(v){show(v);try{if(location.hash.slice(1)!==view)location.hash=view}catch{}}
 addEventListener("hashchange",()=>{const v=location.hash.slice(1)||"start";if(v!==view)show(v)});
-$("app").addEventListener("change",e=>{const i=e.target,q=Q[view.slice(1)-1];if(!i.value||!q)return;const k=q[0];let v=a[k]||[];
+$("app").addEventListener("change",e=>{if(e.target.id==="fi"){if(e.target.files.length)runScan("",e.target.files);return}const i=e.target,q=Q[view.slice(1)-1];if(!i.value||!q)return;const k=q[0];let v=a[k]||[];
  if(i.name==="size")v=v.filter(x=>x[0]!=="s").concat(i.value);
  else if(!q[3])v=[i.value];
  else if(!i.checked){v=v.filter(x=>x!==i.value);if(i.value==="9a")v=v.filter(x=>x[0]!=="s")}
@@ -218,18 +244,19 @@ $("app").addEventListener("change",e=>{const i=e.target,q=Q[view.slice(1)-1];if(
  a[k]=v;document.querySelectorAll("#f input").forEach(x=>x.checked=v.includes(x.value));
  if($("size"))$("size").hidden=!v.includes("9a");mark()});
 const mark=()=>{const q=Q[view.slice(1)-1];if(q&&done(q[0]))$("e").textContent=""};
-$("app").addEventListener("submit",e=>{e.preventDefault();const k=view.slice(1);if(!done(k)){$("e").textContent=a[k]?.length?"Tell us your size first.":Q[k-1][3]?"Pick at least one.":"Pick one.";return}const p=path(),n=p[p.indexOf(k)+1];go(n?"q"+n:"result")});
+$("app").addEventListener("submit",e=>{e.preventDefault();if(view==="scan"){runScan($("url").value);return}const k=view.slice(1);if(!done(k)){$("e").textContent=a[k]?.length?"Tell us your size first.":Q[k-1][3]?"Pick at least one.":"Pick one.";return}const p=path(),n=p[p.indexOf(k)+1];go(n?"q"+n:"result")});
 $("app").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.go)go(b.dataset.go);
- else if(b.id==="back"){const p=path(),i=p.indexOf(view.slice(1));go(i>0?"q"+p[i-1]:"start")}
+ else if(b.id==="back"){const p=path(),i=p.indexOf(view.slice(1));go(i>0?"q"+p[i-1]:sc?"found":"start")}
  else if(b.id==="up")go("result");
- else if(b.id==="again"){a={};last=0;go("start")}
+ else if(b.id==="again"){a={};sc=null;last=0;go("start")}
  else if(b.id==="copy")copy(`I said hello to Brussels. ${laws(result().n)}, 0 panic.\nWhich EU rules apply to your product?\nhttps://tatiana-vorontsova.github.io/hello-brussels/`);
  else if(b.id==="pdf")savePdf(b);
  else if(b.id==="list")copyList()});
+for(const t of ["dragover","dragleave","drop"])$("app").addEventListener(t,e=>{const d=e.target.closest?.("#drop");if(!d)return;e.preventDefault();d.classList.toggle("on",t==="dragover");if(t==="drop"&&e.dataTransfer.files.length)runScan("",e.dataTransfer.files)});
 function copyList(){const r=result();copy("Hello, Brussels: my list\n\n"+r.laws.map(l=>l.name+": "+l.label).join("\n")+"\n\nTo do this week\n"+r.todo.map((t,i)=>i+1+". "+t[3]).join("\n")+(r.later.length?"\n\nTo do after that\n"+r.later.map(t=>"- "+t[3]).join("\n"):"")+"\n\nThis is a guide, not legal advice. Rules checked on "+CHECKED+".")}
-const boot=d=>{if(d&&d.a){a=d.a;show(d.view||"start",false)}else show("start",false)};
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({a,view}));hot?.ready?hot.ready(boot):boot(hot?.data);
+const boot=d=>{if(d&&d.a){a=d.a;sc=d.sc||null;show(d.view||"start",false)}else show("start",false)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({a,view,sc}));hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script>
 </body>

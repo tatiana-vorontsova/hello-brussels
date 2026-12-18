@@ -1,0 +1,10 @@
+name = "hello-brussels-scan"
+main = "site-scan.js"
+compatibility_date = "2026-12-01"
+
+# 10 scans a minute for each visitor
+[[unsafe.bindings]]
+name = "LIMIT"
+type = "ratelimit"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
